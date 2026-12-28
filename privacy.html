@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Zenith Shorts Publisher</title>
+  <meta name="description" content="Privacy Policy for Zenith Shorts Publisher describing Google/YouTube API data access, OAuth scopes, local-only storage, retention, and revocation controls.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span>Zenith Shorts Publisher</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="eyebrow">Legal &amp; Compliance</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta-line">
+      <strong>Effective Date:</strong> December 28, 2026 &nbsp;&middot;&nbsp;
+      <strong>Application:</strong> Zenith Shorts Publisher &nbsp;&middot;&nbsp;
+      <strong>Operator:</strong> Seyi Akinmusere (ZENITH HOUSE)
+    </p>
+
+    <p class="lead">
+      This Privacy Policy explains how <strong>Zenith Shorts Publisher</strong> accesses, uses,
+      stores, and protects data obtained through authorised platform APIs, including YouTube API
+      Services, and how visitors to <code>https://seyiniceman.github.io/</code> are treated.
+    </p>
+
+    <h2>1. Overview &amp; Scope</h2>
+    <p>
+      Zenith Shorts Publisher is a private, single-operator desktop/CLI publishing and analytics tool
+      operated by Seyi Akinmusere exclusively to manage original short-form videos on the
+      operator&rsquo;s own channels (including YouTube channel <strong>ZENITH HOUSE</strong>). It is
+      not offered as a public multi-user service and does not onboard external consumer accounts.
+    </p>
+    <p>
+      <strong>Website Visitors:</strong> This informational website (<code>seyiniceman.github.io</code>)
+      does not set cookies, does not run advertising or behavioral analytics scripts, and does not
+      collect personal information from visitors. Static hosting is provided by GitHub Pages.
+    </p>
+
+    <h2>2. Google &amp; YouTube API Data Accessed</h2>
+    <p>
+      When authorised by the channel owner via Google OAuth 2.0, Zenith Shorts Publisher uses
+      <strong>YouTube API Services</strong> strictly under the following granted scopes:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>OAuth Scope</th>
+            <th>Data Accessed / Action Performed</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/youtube.upload</code></td>
+            <td>Resumable upload of operator-created MP4 videos and video metadata (title, description, tags, category, privacy status, optional scheduled <code>publishAt</code>, and explicit <code>containsSyntheticMedia</code> disclosure).</td>
+            <td>Publish or privately test original short-form videos on the operator&rsquo;s verified YouTube channel.</td>
+          </tr>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/youtube.readonly</code></td>
+            <td>Read-only channel metadata (channel ID, title, handle, status) and video upload/statistics metadata for the operator&rsquo;s own videos.</td>
+            <td>Verify target channel identity before uploading, reconcile interrupted uploads to prevent duplicates, and fall back to basic statistics if Analytics is unavailable.</td>
+          </tr>
+          <tr>
+            <td><code>https://www.googleapis.com/auth/yt-analytics.readonly</code></td>
+            <td>Read-only performance metrics for the operator&rsquo;s own published videos (views, average view duration, average view percentage, likes, comments, shares, subscribers gained).</td>
+            <td>Evaluate video retention and audience engagement to guide future educational scripts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Zenith Shorts Publisher does <strong>not</strong> access personal Gmail messages, Google Drive
+      files, Google Contacts, viewer personal identities, or private comments from other users, and
+      does not currently request monetary analytics scopes.
+    </p>
+
+    <div class="callout">
+      <p>
+        <strong>Google API Services User Data Policy &amp; Limited Use Disclosure:</strong>
+        Zenith Shorts Publisher&rsquo;s use and transfer of information received from Google APIs
+        adheres strictly to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        including the <strong>Limited Use requirements</strong>. Google user data is never sold,
+        never shared with third parties or advertisers, and never used to train generalized AI or
+        machine-learning models.
+      </p>
+    </div>
+
+    <h2>3. Optional Additional Platform Integrations</h2>
+    <p>
+      The application includes optional, operator-configured modules for the operator&rsquo;s own
+      TikTok account (TikTok Content Posting API v2 and Display API v2) and Facebook Page (Meta
+      Graph API Reels upload and Page Insights). When configured and approved by those platforms,
+      these modules access only the operator&rsquo;s own video uploads and aggregate video metrics
+      (views, likes, comments, shares, and watch duration where provided by the API) for publishing
+      and performance evaluation.
+    </p>
+
+    <h2>4. Data Storage, Security &amp; Retention</h2>
+    <ul>
+      <li>
+        <strong>Local-Only Storage:</strong> OAuth tokens (<code>token.json</code>), OAuth client
+        configuration (<code>client_secret.json</code>), environment configuration
+        (<code>.env</code>), and the SQLite publishing/analytics database (<code>zenith.db</code>)
+        are stored exclusively on the operator&rsquo;s local Linux/WSL workstation. No external
+        cloud database or third-party analytics server stores this data.
+      </li>
+      <li>
+        <strong>Access Controls &amp; Encryption in Transit:</strong> All API requests use HTTPS
+        with tokens passed strictly in <code>Authorization</code> HTTP headers (never in URL query
+        strings). Sensitive local files are restricted to owner-only filesystem permissions
+        (<code>chmod 0600</code>), excluded from version control via <code>.gitignore</code>, and
+        scrubbed from application logs via automated secret redaction.
+      </li>
+      <li>
+        <strong>Retention:</strong> Publishing records (video IDs, URLs, schedule timestamps) and
+        daily aggregate performance snapshots are retained locally only for as long as needed to
+        prevent duplicate uploads and evaluate content performance, and are deleted immediately when
+        no longer required or upon operator request.
+      </li>
+    </ul>
+
+    <h2>5. Third-Party Sharing &amp; External Policies</h2>
+    <p>
+      Zenith Shorts Publisher does <strong>not</strong> sell, rent, trade, or disclose API data to
+      any third parties, data brokers, or advertising networks. Data is transmitted solely between
+      the operator&rsquo;s local machine and the official API endpoints of the connected platforms.
+    </p>
+    <p>
+      Use of YouTube API Services is also governed by:
+    </p>
+    <ul>
+      <li>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a>
+      </li>
+    </ul>
+
+    <h2>6. Revoking Access &amp; Data Deletion</h2>
+    <p>
+      The authorised account owner may revoke Zenith Shorts Publisher&rsquo;s access to Google and
+      YouTube data at any time through the
+      <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Security &amp; Permissions page</a>.
+      Revoking access immediately invalidates OAuth tokens. Local tokens and stored analytics records
+      can also be permanently deleted at any time by removing <code>token.json</code> and
+      <code>zenith.db</code>, or by submitting a deletion request to
+      <a href="mailto:seyiniceman@gmail.com">seyiniceman@gmail.com</a>.
+    </p>
+
+    <h2>7. Changes to This Policy &amp; Contact</h2>
+    <p>
+      This Privacy Policy may be updated when new platform integrations, scopes, or compliance
+      requirements are introduced. Any updates will be published on this page with a revised
+      effective date.
+    </p>
+    <p>
+      <strong>Privacy Contact:</strong> Seyi Akinmusere &mdash;
+      <a href="mailto:seyiniceman@gmail.com">seyiniceman@gmail.com</a>
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Seyi Akinmusere &mdash; Zenith Shorts Publisher (ZENITH HOUSE)</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:seyiniceman@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
